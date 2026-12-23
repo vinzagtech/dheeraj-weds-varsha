@@ -31,8 +31,9 @@ export default function Rsvp() {
   return (
     <section className="section rsvp" id="rsvp">
       <div className="container narrow">
-        <p className="eyebrow reveal">Will you join us?</p>
+        <p className="eyebrow reveal">Will you bless us with your presence?</p>
         <h2 className="section__title script reveal">Confirm Attendance</h2>
+        <p className="rsvp__ml reveal" lang="ml">നിങ്ങളുടെ സാന്നിധ്യം ഞങ്ങളുടെ ഭാഗ്യം</p>
         <p className="lead reveal">Kindly let us know if you'll be able to celebrate with us.</p>
         <button className="btn btn--lg reveal" onClick={() => dialog.current?.showModal()}>RSVP</button>
       </div>

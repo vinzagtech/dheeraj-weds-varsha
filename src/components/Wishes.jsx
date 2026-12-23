@@ -42,7 +42,7 @@ export default function Wishes() {
         </form>
 
         <ul className="wishes__list">
-          {wishes.length === 0 && <li className="wish wish--empty">Be the first to send your blessings ✨</li>}
+          {wishes.length === 0 && <li className="wish wish--empty">Be the first to send your blessings</li>}
           {wishes.map((w) => (
             <li className="wish" key={w.id}>
               <p className="wish__msg">“{w.message}”</p>

@@ -3,22 +3,20 @@ import { getSite } from './lib/api.js';
 import { firstName } from './lib/format.js';
 import { useReveal } from './lib/useReveal.js';
 import Envelope from './components/Envelope.jsx';
-import Background from './components/Background.jsx';
 import MusicToggle from './components/MusicToggle.jsx';
+import Background from './components/Background.jsx';
+import { Divider } from './components/Effects.jsx';
+import { KasavuBand } from './components/Decor.jsx';
 import Hero from './components/Hero.jsx';
 import Invitation from './components/Invitation.jsx';
 import Countdown from './components/Countdown.jsx';
 import Events from './components/Events.jsx';
-import SaveTheDate from './components/SaveTheDate.jsx';
 import Schedule from './components/Schedule.jsx';
 import Rsvp from './components/Rsvp.jsx';
 import Wishes from './components/Wishes.jsx';
 import Gift from './components/Gift.jsx';
 import Footer from './components/Footer.jsx';
 import ThankYou from './components/ThankYou.jsx';
-import Chapter from './components/Chapter.jsx';
-import { Divider, TapSparkles, useParallax } from './components/Effects.jsx';
-import { KasavuBand } from './components/Decor.jsx';
 
 const guestFromUrl = () => {
   try { return new URLSearchParams(window.location.search).get('to')?.trim().slice(0, 80) || ''; }
@@ -29,7 +27,8 @@ export default function App() {
   const [site, setSite] = useState(null);
   const [error, setError] = useState('');
   // ?open=1 skips the envelope (handy for previews); music then starts from the button.
-  const [opened, setOpened] = useState(() => new URLSearchParams(window.location.search).get('open') === '1');
+  const [skip] = useState(() => new URLSearchParams(window.location.search).get('open') === '1');
+  const [opened, setOpened] = useState(skip);
   const [playing, setPlaying] = useState(false);
   const audioRef = useRef(null);
   const guest = useMemo(guestFromUrl, []);
@@ -39,7 +38,6 @@ export default function App() {
   }, []);
 
   useReveal(opened, [site]);
-  useParallax([opened, site]);
 
   // Lock scrolling behind the envelope.
   useEffect(() => {
@@ -83,7 +81,7 @@ export default function App() {
 
   return (
     <>
-      <Background photos={site.photos?.background || []} />
+      <Background />
 
       {site.music?.file && (
         <audio
@@ -104,10 +102,11 @@ export default function App() {
         />
       )}
 
-      {!opened && (
+      {!skip && (
         <Envelope
           names={names}
-          media={site.media?.opening}
+          photo={site.photos?.opening}
+          video={site.photos?.openingVideo}
           guest={guest}
           date={site.wedding?.date}
           onOpen={() => { startMusic(); setOpened(true); }}
@@ -121,18 +120,16 @@ export default function App() {
         <Countdown site={site} />
         <Events site={site} names={names} />
         <Divider />
-        <SaveTheDate site={site} names={names} />
         <Schedule site={site} />
-        <KasavuBand />
         <Gift gift={site.gift} />
-        <Chapter id="chapter-2" media={site.media?.chapter2} title="Will you bless us with your presence?" ml="നിങ്ങളുടെ സാന്നിധ്യം ഞങ്ങളുടെ ഭാഗ്യം" cta={{ href: "#rsvp", label: "RSVP" }} />
+        <KasavuBand />
         <Rsvp />
+        <KasavuBand />
         <Wishes />
-        <ThankYou site={site} names={names} />
+        <ThankYou site={site} />
         <Footer site={site} names={names} />
       </main>
 
-      {opened && <TapSparkles />}
       {opened && site.music?.file && <MusicToggle playing={playing} onToggle={toggleMusic} />}
     </>
   );

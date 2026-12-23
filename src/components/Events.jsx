@@ -1,4 +1,4 @@
-import { Nilavilakku } from './Decor.jsx';
+import { Lotus, Nilavilakku } from './Decor.jsx';
 import { googleCalendarUrl, icsDataUrl, longDate, time12 } from '../lib/format.js';
 
 const pin = (
@@ -21,7 +21,7 @@ function EventCard({ icon, title, ml, date, rows, venue, calendar, delay }) {
 
   return (
     <article className="event reveal" style={{ '--d': delay }}>
-      <div className={`event__icon ${icon === '🪔' ? '' : 'twinkle'}`} aria-hidden="true">{icon === '🪔' ? <Nilavilakku size={36} /> : icon}</div>
+      <div className={`event__icon `} aria-hidden="true">{icon === '🪔' ? <Nilavilakku size={36} /> : <Lotus size={74} />}</div>
       <h3 className="event__title">{title}</h3>
       <p className="event__ml" lang="ml">{ml}</p>
       <p className="event__date">{longDate(date)}</p>

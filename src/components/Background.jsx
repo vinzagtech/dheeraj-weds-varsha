@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 
 /* Flower shapes used across the site (all small inline SVGs, transform-animated only). */
 const SHAPES = {
@@ -57,18 +57,11 @@ const KINDS = ['jasmine', 'marigold', 'jasmine', 'petal', 'konna', 'thechi', 'ja
  *  - golden bokeh lights
  *  - jasmine, marigold, konna, thechi, rose petals and mango leaves drifting down
  */
-export default function Background({ photos }) {
-  const [index, setIndex] = useState(0);
+export default function Background() {
   const small = typeof window !== 'undefined' && window.innerWidth < 600;
 
-  useEffect(() => {
-    if (photos.length < 2) return undefined;
-    const id = setInterval(() => setIndex((i) => (i + 1) % photos.length), 8000);
-    return () => clearInterval(id);
-  }, [photos.length]);
-
   const flowers = useMemo(() => {
-    const count = small ? 18 : 28;
+    const count = small ? 9 : 16;
     return Array.from({ length: count }, (_, i) => ({
       kind: KINDS[i % KINDS.length],
       left: `${(i * 61 + 7) % 100}%`,
@@ -80,25 +73,8 @@ export default function Background({ photos }) {
     }));
   }, [small]);
 
-  const bokeh = useMemo(() => Array.from({ length: small ? 8 : 14 }, (_, i) => ({
-    left: `${(i * 37 + 11) % 100}%`,
-    top: `${(i * 53 + 5) % 100}%`,
-    size: 30 + ((i * 17) % 70),
-    duration: 9 + (i % 6) * 2,
-    delay: -(i * 1.3)
-  })), [small]);
-
   return (
     <div className="bg" aria-hidden="true">
-      {photos.map((src, i) => (
-        <div key={src} className={`bg__photo ${i === index ? 'is-active' : ''}`} style={{ backgroundImage: `url(${src})` }} />
-      ))}
-      <div className="bg__veil" />
-      <div className="bg__bokeh">
-        {bokeh.map((b, i) => (
-          <span key={i} style={{ left: b.left, top: b.top, width: b.size, height: b.size, animationDuration: `${b.duration}s`, animationDelay: `${b.delay}s` }} />
-        ))}
-      </div>
       <div className="bg__petals">
         {flowers.map((f, i) => (
           <span
@@ -121,5 +97,3 @@ export default function Background({ photos }) {
     </div>
   );
 }
-
-export { SHAPES };
