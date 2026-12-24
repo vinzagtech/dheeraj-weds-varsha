@@ -67,9 +67,9 @@
   "guests": "",
   "music": {
     "preference": "https://youtu.be/vrQzJJ3tI7k?si=mO2HesDpUjqNdc-_",
-    "file": "/music/song.mp3",
-    "startAt": 40,
-    "title": "Ambalappuzhe Unnikkannanodu"
+    "file": "/music/wedding-song.mp3",
+    "startAt": 0,
+    "title": ""
   },
   "photos": {
     "opening": "/photos/couple.jpg",

@@ -19,7 +19,7 @@ npm run dev      # http://localhost:5173
 | Photos | `public/photos/`, `couple.jpg` (opening screen) and `radha-krishna.jpg` (hero), listed under `photos` in site.json |
 | Opening video | `public/videos/couple.mp4` (`couple.jpg` is its still) |
 | Radha Krishna video | `public/videos/radha-krishna.mp4` (`radha-krishna.jpg` is its still) |
-| Music | `public/music/song.mp3`; `music.startAt` is the start second |
+| Music | `public/music/wedding-song.mp3`; `music.startAt` is the start second |
 
 Personalised guest link: `…/Wedding-site/?to=Mr.%20%26%20Mrs.%20Krishnan`. Skip the envelope with `?open=1`.
 
