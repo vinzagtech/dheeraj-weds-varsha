@@ -74,7 +74,8 @@
   "photos": {
     "opening": "/photos/couple.jpg",
     "openingVideo": "/videos/couple.mp4",
-    "hero": "/photos/radha-krishna.jpg"
+    "hero": "/photos/radha-krishna.jpg",
+    "heroVideo": "/videos/radha-krishna.mp4"
   },
   "thanks": {
     "title": "With Love & Gratitude",

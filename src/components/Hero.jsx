@@ -9,7 +9,7 @@ export default function Hero({ site, names }) {
       <HangingLamp className="hanging--l" />
       <HangingLamp className="hanging--r" />
       <div className="hero__content">
-        <TempleArch className="hero__arch reveal" src={site.photos?.hero} alt="Radha and Krishna together on a flower-decked swing beside a lotus pond" />
+        <TempleArch className="hero__arch reveal" src={site.photos?.hero} video={site.photos?.heroVideo} alt="Radha and Krishna together on a flower-decked swing beside a lotus pond" />
         <div className="hero__text">
           <p className="hero__ml reveal" lang="ml" style={{ '--d': '.5s' }}>ശുഭ വിവാഹം</p>
           <p className="eyebrow reveal" style={{ '--d': '.6s' }}>We're getting married</p>

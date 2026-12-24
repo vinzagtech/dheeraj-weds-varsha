@@ -1,4 +1,4 @@
-import LivingPainting from './LivingPainting.jsx';
+import LoopVideo from './LoopVideo.jsx';
 
 /** Brass Kerala lamp with flickering flames. */
 export function Nilavilakku({ size = 64, className = '' }) {
@@ -106,10 +106,10 @@ export function KasavuBand({ className = '' }) {
 const ARCH = 'M60 800 V330 A92 74 0 0 1 107 226 A98 78 0 0 1 195 142 A105 84 0 0 1 312 98 Q382 88 410 44 Q438 88 508 98 A105 84 0 0 1 625 142 A98 78 0 0 1 713 226 A92 74 0 0 1 760 330 V800 Z';
 const MASK = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 820 850'><path d='${ARCH}'/></svg>`)}")`;
 
-/** Cusped temple arch: moving painting inside, layered gold / kumkum / ivory border, kalasam on top. */
-export function TempleArch({ src, alt, className = '' }) {
+/** Cusped temple arch: looping painting inside, layered gold / kumkum / ivory border, kalasam on top. */
+export function TempleArch({ src, video, alt, className = '' }) {
   return (
-    <div className={`temple ${className}`} role="img" aria-label={alt}>
+    <div className={`temple ${className}`}>
       <svg viewBox="0 0 820 850" aria-hidden="true">
         <defs>
           <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
@@ -126,10 +126,7 @@ export function TempleArch({ src, alt, className = '' }) {
         </g>
       </svg>
       <div className="temple__window" style={{ WebkitMaskImage: MASK, maskImage: MASK }}>
-        <LivingPainting src={src} />
-        {Array.from({ length: 9 }, (_, i) => (
-          <i key={i} className="temple__petal" style={{ left: `${10 + ((i * 29) % 80)}%`, animationDuration: `${9 + (i % 4) * 2}s`, animationDelay: `${i * -2.3}s`, scale: `${0.7 + (i % 3) * 0.25}` }} />
-        ))}
+        <div className="living"><LoopVideo src={video} poster={src} label={alt} /></div>
       </div>
       <svg viewBox="0 0 820 850" aria-hidden="true">
         <path d={ARCH} fill="none" stroke="#fff3cf" strokeWidth="5" strokeLinecap="round" strokeDasharray="0 12" />

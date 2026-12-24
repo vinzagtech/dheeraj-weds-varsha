@@ -16,6 +16,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.repository == 'Nikhilk70/Wedding-site'   # the vinzagtech copy is hosted on Vercel
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
