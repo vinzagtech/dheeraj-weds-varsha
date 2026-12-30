@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { dotDate } from '../lib/format.js';
 import { Nilavilakku } from './Decor.jsx';
-import LoopVideo from './LoopVideo.jsx';
+import PhotoFade from './PhotoFade.jsx';
 
-/** Opening screen: the couple's slow-motion video and a kasavu-bordered card in front of temple doors that swing open. */
-export default function Envelope({ names, guest, date, photo, video, onOpen }) {
+/** Opening screen: two fading paintings and a kasavu-bordered card in front of temple doors that swing open. */
+export default function Envelope({ names, guest, date, photos, onOpen }) {
   const [opening, setOpening] = useState(false);
   const [gone, setGone] = useState(false);
 
@@ -24,7 +24,7 @@ export default function Envelope({ names, guest, date, photo, video, onOpen }) {
 
       <div className="envelope__stage">
         <div className="envelope__photo">
-          <LoopVideo src={video} poster={photo} label={`${names.groom} and ${names.bride} on a beach at sunset`} />
+          <PhotoFade photos={photos} />
         </div>
         <div className="envelope__card">
           {['tl', 'tr', 'bl', 'br'].map((c) => <span key={c} className={`corner corner--${c}`} aria-hidden="true" />)}

@@ -113,7 +113,9 @@ button { font: inherit; color: inherit; }
 .envelope__stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: clamp(32px, 5vw, 80px); padding: 40px; transition: opacity .5s ease, transform .7s var(--ease); }
 .is-opening .envelope__stage { opacity: 0; transform: scale(1.04); pointer-events: none; }
 .envelope__photo { height: min(82vh, 780px); aspect-ratio: 9 / 15.2; padding: 10px; background: var(--ivory); border-radius: 220px 220px 8px 8px; box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .75), inset 0 0 0 4px var(--ivory), inset 0 0 0 6px var(--gold-2); animation: rise 1.1s var(--ease) both; }
-.envelope__photo :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; border-radius: 212px 212px 4px 4px; }
+.envelope__photo .fade { position: relative; width: 100%; height: 100%; overflow: hidden; isolation: isolate; border-radius: 212px 212px 4px 4px; }
+.fade img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.6s ease; animation: drift 14s ease-in-out infinite alternate; }
+.fade img.is-on { opacity: 1; }
 .envelope__card { position: relative; width: min(470px, 100%); padding: 42px 40px 36px; text-align: center; border-radius: 6px; animation: rise 1.1s var(--ease) .2s both; }
 .envelope__lamp { display: block; margin: 0 auto 8px; }
 .envelope__ml { font-size: 23px; font-weight: 700; color: var(--red); margin-bottom: 4px; }
@@ -295,6 +297,7 @@ button { font: inherit; color: inherit; }
 @keyframes flame { 0%, 100% { transform: scale(1); } 35% { transform: scale(.92, 1.1) skewX(3deg); } 65% { transform: scale(1.05, .93) skewX(-2deg); } }
 @keyframes glow { 0%, 100% { opacity: .7; } 50% { opacity: 1; transform: scale(1.1); } }
 @keyframes beat { 0%, 40%, 100% { transform: scale(1); } 20% { transform: scale(1.12); } }
+@keyframes drift { to { transform: scale(1.05); } }
 @keyframes sheen { to { background-position: 300% 0; } }
 
 /* ---------- Phones and small tablets ---------- */
@@ -305,7 +308,7 @@ button { font: inherit; color: inherit; }
   .door { padding: 14px; }
   .envelope__stage { flex-direction: column; gap: 0; padding: 14px 14px max(14px, env(safe-area-inset-bottom)); }
   .envelope__photo { flex: 1 1 0; min-height: 0; height: auto; aspect-ratio: auto; width: min(420px, 86%); padding: 7px; border-radius: 200px 200px 0 0; }
-  .envelope__photo :is(img, video) { border-radius: 193px 193px 0 0; object-position: 50% 45%; }
+  .envelope__photo .fade { border-radius: 193px 193px 0 0; }
   .envelope__card { flex: none; width: min(460px, 100%); padding: 24px 20px 22px; margin-top: -22px; }
   .envelope__lamp { display: none; }
   .envelope__ml { font-size: 19px; }

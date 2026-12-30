@@ -105,8 +105,7 @@ export default function App() {
       {!skip && (
         <Envelope
           names={names}
-          photo={site.photos?.opening}
-          video={site.photos?.openingVideo}
+          photos={site.photos?.opening}
           guest={guest}
           date={site.wedding?.date}
           onOpen={() => { startMusic(); setOpened(true); }}
