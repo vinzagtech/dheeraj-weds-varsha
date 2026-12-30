@@ -253,6 +253,13 @@ button { font: inherit; color: inherit; }
 .wish__meta span { color: var(--muted); font-weight: 500; }
 
 /* ---------- Thank you + footer ---------- */
+.farewell { position: relative; }
+/* The couple, faint and still behind the closing sections. The layer starts one screen early so the
+   sticky photo is already pinned when the section scrolls into view; the mask hides that early part. */
+.farewell__photo { position: absolute; inset: -100vh 0 0; z-index: -2; pointer-events: none; opacity: .15;
+  --reveal: linear-gradient(transparent 100vh, #000 calc(100vh + 200px));
+  -webkit-mask-image: var(--reveal); mask-image: var(--reveal); }
+.farewell__photo img { position: sticky; top: 0; width: 100%; height: 100vh; object-fit: cover; object-position: 50% 30%; filter: sepia(.45) brightness(1.15); }
 .thanks { padding-top: 20px; }
 .thanks__body { width: min(860px, 100% - 40px); }
 .thanks__body .lotus { margin: 0 auto 10px; display: block; }

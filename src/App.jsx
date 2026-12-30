@@ -123,8 +123,15 @@ export default function App() {
         <Gift gift={site.gift} />
         <Rsvp />
         <Wishes names={names} />
-        <ThankYou site={site} />
-        <Footer site={site} names={names} />
+        <div className="farewell">
+          {site.photos?.thanks && (
+            <div className="farewell__photo" aria-hidden="true">
+              <img src={site.photos.thanks} alt="" loading="lazy" decoding="async" />
+            </div>
+          )}
+          <ThankYou site={site} />
+          <Footer site={site} names={names} />
+        </div>
       </main>
 
       {opened && site.music?.file && <MusicToggle playing={playing} onToggle={toggleMusic} />}
