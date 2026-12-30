@@ -16,7 +16,7 @@ npm run dev      # http://localhost:5173
 | What | Where |
 |---|---|
 | All wedding details | `src/data/site.json` |
-| Photos | `public/photos/`, `opening-1.jpg` and `opening-2.jpg` (opening screen, fading; `focus` sets which part stays in frame) and `radha-krishna.jpg` (hero), listed under `photos` in site.json |
+| Photos | `public/photos/`, `opening.jpg` (opening screen) and `radha-krishna.jpg` (hero), listed under `photos` in site.json |
 | Radha Krishna video | `public/videos/radha-krishna.mp4` (`radha-krishna.jpg` is its still) |
 | Music | `public/music/wedding-song.mp3`; `music.startAt` is the start second |
 

@@ -15,7 +15,7 @@ const cal = (
 const appleDevice = typeof navigator !== 'undefined' &&
   (/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
 
-function EventCard({ icon, title, ml, date, rows, venue, calendar, delay }) {
+function Event({ icon, title, ml, date, rows, venue, calendar, delay }) {
   const location = [venue?.name, venue?.address].filter(Boolean).join(', ');
   const mapUrl = venue?.mapUrl || (location && `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location)}`);
 
@@ -55,7 +55,7 @@ export default function Events({ site, names }) {
         <h2 className="section__title script reveal">Wedding Events</h2>
         <div className="events__grid">
           {wedding.date && (
-            <EventCard
+            <Event
               icon="🪔"
               title="Muhurtham"
               ml="വിവാഹം · മുഹൂർത്തം"
@@ -72,7 +72,7 @@ export default function Events({ site, names }) {
             />
           )}
           {reception.enabled && reception.date && (
-            <EventCard
+            <Event
               icon="❀"
               title="Reception"
               ml="സ്വീകരണം"

@@ -15,8 +15,7 @@ export default function ThankYou({ site }) {
 
   return (
     <section className="section thanks" id="thanks">
-      <div className="container thanks__card reveal">
-        {['tl', 'tr', 'bl', 'br'].map((c) => <span key={c} className={`corner corner--${c}`} aria-hidden="true" />)}
+      <div className="container thanks__body reveal">
         <Lotus size={90} />
         <p className="eyebrow">Thank you</p>
         <h2 className="section__title script">{t.title || 'With Love & Gratitude'}</h2>

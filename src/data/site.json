@@ -72,18 +72,7 @@
     "title": ""
   },
   "photos": {
-    "opening": [
-      {
-        "src": "/photos/opening-1.jpg",
-        "alt": "Painting of Lord Shiva with a dancer in a blue and red saree",
-        "focus": "50% 9%"
-      },
-      {
-        "src": "/photos/opening-2.jpg",
-        "alt": "Painting of Radha and Krishna walking together through a sunlit forest",
-        "focus": "50% 27%"
-      }
-    ],
+    "opening": "/photos/opening.jpg",
     "hero": "/photos/radha-krishna.jpg",
     "heroVideo": "/videos/radha-krishna.mp4"
   },

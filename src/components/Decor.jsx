@@ -137,3 +137,32 @@ export function TempleArch({ src, video, alt, className = '' }) {
     </div>
   );
 }
+
+/** Jasmine garland (mulla mala) draped in two swags that meet behind the wax seal. */
+export function JasmineGarland() {
+  const at = (t) => [(1 - t) ** 2 * 14 + 2 * (1 - t) * t * 78 + t * t * 200, (1 - t) ** 2 * 20 + 2 * (1 - t) * t * 104 + t * t * 60];
+  const bloom = (x, y, s, turn, key) => (
+    <g key={key} transform={`translate(${x} ${y}) scale(${s}) rotate(${turn})`}>
+      {[0, 72, 144, 216, 288].map((a) => <ellipse key={a} cy="-6.4" rx="3.9" ry="6.2" fill="#fffef8" stroke="#cfa95a" strokeWidth=".8" transform={`rotate(${a})`} />)}
+      <circle r="2.3" fill="#e2ad3e" />
+    </g>
+  );
+  const leaf = (x, y, turn, key) => <path key={key} d="M0 0 C-6 -6 -5 -15 0 -20 C5 -15 6 -6 0 0Z" fill="#6f8f56" stroke="#4f6e3d" strokeWidth=".6" transform={`translate(${x} ${y}) rotate(${turn})`} />;
+  const swag = (
+    <>
+      <path d="M14 20 Q78 104 200 60" fill="none" stroke="#b58a35" strokeWidth="1.4" />
+      {[0.1, 0.27, 0.44, 0.61].flatMap((t, i) => { const [x, y] = at(t); return [leaf(x, y, 28 - i * 14, `u${i}`), leaf(x, y, 172 - i * 8, `d${i}`)]; })}
+      {Array.from({ length: 11 }, (_, i) => { const t = 0.03 + i * 0.077; return bloom(...at(t), 0.82 + t * 0.42, i * 31, i); })}
+      {/* tassel at the end of the string */}
+      <path d="M14 20 V58" stroke="#b58a35" strokeWidth="1.2" />
+      {bloom(14, 34, 0.7, 12, 't1')}{bloom(14, 47, 0.62, 40, 't2')}
+      <path d="M14 53 C8 58 9 67 14 71 C19 67 20 58 14 53Z" fill="#a52a22" />
+    </>
+  );
+  return (
+    <svg className="garland" viewBox="0 0 400 120" aria-hidden="true">
+      <g>{swag}</g>
+      <g transform="translate(400) scale(-1 1)">{swag}</g>
+    </svg>
+  );
+}

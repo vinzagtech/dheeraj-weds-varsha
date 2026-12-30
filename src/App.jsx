@@ -105,7 +105,7 @@ export default function App() {
       {!skip && (
         <Envelope
           names={names}
-          photos={site.photos?.opening}
+          photo={site.photos?.opening}
           guest={guest}
           date={site.wedding?.date}
           onOpen={() => { startMusic(); setOpened(true); }}
@@ -121,10 +121,8 @@ export default function App() {
         <Divider />
         <Schedule site={site} />
         <Gift gift={site.gift} />
-        <KasavuBand />
         <Rsvp />
-        <KasavuBand />
-        <Wishes />
+        <Wishes names={names} />
         <ThankYou site={site} />
         <Footer site={site} names={names} />
       </main>
